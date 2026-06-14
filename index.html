@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>中学受験 過去問対策講座</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #64748b;
+      --line: #d8e2ea;
+      --paper: #fbfdff;
+      --blue: #2563eb;
+      --green: #0f8b6f;
+      --yellow: #f4b400;
+      --red: #d64545;
+      --panel: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef5f8;
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .header-inner {
+      align-items: center;
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      margin: 0 auto;
+      max-width: 1180px;
+    }
+
+    .brand {
+      min-width: 220px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: var(--muted);
+      display: block;
+      font-size: 13px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    nav a,
+    .button {
+      align-items: center;
+      background: #eef6ff;
+      border: 1px solid #c8dcff;
+      border-radius: 6px;
+      color: #174ea6;
+      display: inline-flex;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 8px 12px;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    main {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 300px minmax(0, 1fr);
+      margin: 0 auto;
+      max-width: 1180px;
+      padding: 24px;
+    }
+
+    aside,
+    section,
+    article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    section {
+      scroll-margin-top: 96px;
+    }
+
+    aside {
+      align-self: start;
+      padding: 18px;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .hero {
+      padding: 22px;
+    }
+
+    .summary-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+
+    .metric {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 112px;
+      padding: 14px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1.2;
+      margin-top: 6px;
+    }
+
+    .metric small {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .positive {
+      color: var(--green);
+    }
+
+    .attention {
+      color: var(--red);
+    }
+
+    .subject-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .subject {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .subject:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .subject-row {
+      align-items: center;
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .bar {
+      background: #e7edf3;
+      border-radius: 999px;
+      height: 8px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .bar > i {
+      background: var(--blue);
+      display: block;
+      height: 100%;
+    }
+
+    .content {
+      display: grid;
+      gap: 20px;
+    }
+
+    .table-panel {
+      overflow: hidden;
+    }
+
+    .table-head {
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      min-width: 760px;
+      width: 100%;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f6fafc;
+      color: #344054;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    td {
+      font-size: 14px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .score {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .tag {
+      background: #edf7f4;
+      border: 1px solid #c5e6dc;
+      border-radius: 999px;
+      color: #08735d;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+      padding: 2px 8px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .actions button {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #334155;
+      cursor: default;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 5px 9px;
+      touch-action: manipulation;
+    }
+
+    .review {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .review article {
+      padding: 16px;
+    }
+
+    .review ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .entry-form {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      color: #334155;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field select {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 16px;
+      min-height: 44px;
+      padding: 8px 10px;
+      width: 100%;
+    }
+
+    .entry-actions {
+      align-items: end;
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .primary-button {
+      background: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      min-height: 44px;
+      padding: 8px 14px;
+      touch-action: manipulation;
+    }
+
+    .result-box {
+      background: #f6fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 16px;
+      padding: 14px;
+    }
+
+    .result-box span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .result-box strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .advice-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .advice-list li {
+      background: #f6fafc;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    dialog {
+      border: 0;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.24);
+      color: var(--ink);
+      max-height: calc(100vh - 40px);
+      max-width: 640px;
+      padding: 0;
+      width: calc(100% - 32px);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.56);
+    }
+
+    .dialog-head {
+      align-items: start;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+
+    .dialog-head h2 {
+      margin-bottom: 0;
+    }
+
+    .icon-button {
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      display: inline-flex;
+      font-size: 22px;
+      height: 38px;
+      justify-content: center;
+      line-height: 1;
+      min-width: 38px;
+    }
+
+    .dialog-body {
+      max-height: calc(100vh - 190px);
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 18px;
+    }
+
+    .detail-grid div {
+      background: #f6fafc;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    .detail-grid span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .detail-grid strong {
+      display: block;
+      font-size: 22px;
+      margin-top: 4px;
+    }
+
+    .dialog-actions {
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      padding: 14px 20px;
+    }
+
+    .parent-summary {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+
+    .parent-summary article {
+      padding: 16px;
+    }
+
+    .parent-summary strong {
+      display: block;
+      font-size: 24px;
+      margin-top: 4px;
+    }
+
+    .trend-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .trend-row {
+      align-items: center;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 54px minmax(0, 1fr) 82px;
+    }
+
+    .trend-row strong {
+      font-size: 14px;
+    }
+
+    .trend-track {
+      background: #e7edf3;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .trend-fill {
+      background: var(--blue);
+      display: block;
+      height: 100%;
+    }
+
+    .parent-note {
+      background: #f6fafc;
+      border-left: 4px solid var(--green);
+      margin-top: 18px;
+      padding: 14px 16px;
+    }
+
+    .data-tools {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+
+    .data-tool {
+      padding: 16px;
+    }
+
+    .data-tool p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 68px;
+    }
+
+    .danger-button {
+      background: #fff;
+      border: 1px solid #e4a3a3;
+      border-radius: 6px;
+      color: #a42626;
+      font: inherit;
+      font-weight: 800;
+      min-height: 44px;
+      padding: 8px 14px;
+      touch-action: manipulation;
+    }
+
+    .file-button {
+      cursor: pointer;
+      justify-content: center;
+    }
+
+    .file-button input {
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      position: absolute;
+      width: 1px;
+    }
+
+    .tool-status {
+      color: var(--green);
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 12px;
+      min-height: 22px;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 8px auto 28px;
+      max-width: 1180px;
+      padding: 0 24px;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        padding: 12px 0 0;
+      }
+
+      .header-inner,
+      main {
+        display: block;
+      }
+
+      .brand {
+        min-width: 0;
+        padding: 0 16px 12px;
+      }
+
+      .brand strong {
+        font-size: 18px;
+      }
+
+      nav {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 6px;
+        margin-top: 0;
+        overflow-x: auto;
+        padding: 0 16px 10px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      main {
+        padding: 16px;
+      }
+
+      aside {
+        margin-bottom: 20px;
+      }
+
+      .hero {
+        padding: 18px 16px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .entry-actions,
+      .dialog-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .entry-actions button,
+      .dialog-actions button,
+      .data-tool .button,
+      .data-tool .primary-button,
+      .danger-button {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .table-scroll {
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .summary-grid,
+      .review,
+      .entry-form,
+      .result-box,
+      .detail-grid,
+      .parent-summary,
+      .data-tools {
+        grid-template-columns: 1fr;
+      }
+
+      .trend-row {
+        grid-template-columns: 48px minmax(0, 1fr) 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <strong>中学受験 過去問対策講座</strong>
+        <span>東海中学校サンプル / 小6向け</span>
+      </div>
+      <nav aria-label="メニュー">
+        <a href="#entry">点数を入力</a>
+        <a href="#results">過去問の記録</a>
+        <a href="#review">復習ポイント</a>
+        <a href="#plan">次にやること</a>
+        <a href="#parent">保護者向け</a>
+        <a href="#data">データ管理</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <p class="eyebrow">現在のステータス</p>
+      <h2>東海中学校 志望</h2>
+      <p>小6 / 2月入試に向けた過去問対策</p>
+
+      <div class="metric">
+        <span>合格最低点との差</span>
+        <strong class="positive">+18点</strong>
+        <small>直近の合計 278点 / 合格目安 260点</small>
+      </div>
+
+      <div class="subject-list" aria-label="科目別の平均点">
+        <div class="subject">
+          <div class="subject-row"><strong>国語</strong><span>68 / 100</span></div>
+          <div class="bar"><i style="width: 68%"></i></div>
+        </div>
+        <div class="subject">
+          <div class="subject-row"><strong>算数</strong><span>74 / 100</span></div>
+          <div class="bar"><i style="width: 74%"></i></div>
+        </div>
+        <div class="subject">
+          <div class="subject-row"><strong>理科</strong><span>70 / 100</span></div>
+          <div class="bar"><i style="width: 70%"></i></div>
+        </div>
+        <div class="subject">
+          <div class="subject-row"><strong>社会</strong><span>66 / 100</span></div>
+          <div class="bar"><i style="width: 66%"></i></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <section class="hero">
+        <p class="eyebrow">東海中学校 過去問対策マップ</p>
+        <h1>4科目の点数と復習ポイントを見ながら、次に解く年度を決めます。</h1>
+        <p>国語・算数・理科・社会の結果を記録し、合格最低点との差と苦手単元を確認できます。</p>
+
+        <div class="summary-grid">
+          <div class="metric">
+            <span>入試本番まで</span>
+            <strong>234日</strong>
+            <small>2027年2月1日想定</small>
+          </div>
+          <div class="metric">
+            <span>総演習回数</span>
+            <strong>12回</strong>
+            <small>4科目の提出記録</small>
+          </div>
+          <div class="metric">
+            <span>直近の合計点</span>
+            <strong id="summaryTotal">278 / 400</strong>
+            <small>2026年度 東海中学校</small>
+          </div>
+          <div class="metric">
+            <span>重点復習</span>
+            <strong id="summaryFocus" class="attention">国語</strong>
+            <small id="summaryFocusNote">記述問題を優先</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="entry" class="hero">
+        <p class="eyebrow">点数入力</p>
+        <h2>今回解いた過去問の点数を入力</h2>
+        <p>4科目の点数を入れると、合計点と合格目安との差が自動で表示されます。</p>
+
+        <form id="scoreForm">
+          <div class="entry-form">
+            <div class="field">
+              <label for="examYear">年度</label>
+              <select id="examYear" name="examYear">
+                <option value="2026">2026年度</option>
+                <option value="2025">2025年度</option>
+                <option value="2024">2024年度</option>
+                <option value="2023">2023年度</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="passingScore">合格目安</label>
+              <input id="passingScore" name="passingScore" type="number" min="0" max="400" value="260" />
+            </div>
+            <div class="field">
+              <label for="japaneseScore">国語</label>
+              <input id="japaneseScore" name="japaneseScore" type="number" min="0" max="100" value="66" />
+            </div>
+            <div class="field">
+              <label for="mathScore">算数</label>
+              <input id="mathScore" name="mathScore" type="number" min="0" max="100" value="78" />
+            </div>
+            <div class="field">
+              <label for="scienceScore">理科</label>
+              <input id="scienceScore" name="scienceScore" type="number" min="0" max="100" value="70" />
+            </div>
+            <div class="field">
+              <label for="socialScore">社会</label>
+              <input id="socialScore" name="socialScore" type="number" min="0" max="100" value="64" />
+            </div>
+          </div>
+
+          <div class="result-box" aria-live="polite">
+            <div>
+              <span>合計点</span>
+              <strong id="inputTotal">278 / 400</strong>
+            </div>
+            <div>
+              <span>合格目安との差</span>
+              <strong id="inputGap" class="positive">+18点</strong>
+            </div>
+            <div>
+              <span>判定メモ</span>
+              <strong id="inputMemo">目安を超えています</strong>
+            </div>
+          </div>
+
+          <div class="entry-actions">
+            <button class="primary-button" type="submit">この点数を記録に反映</button>
+            <span id="saveMessage" class="eyebrow" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <section id="results" class="table-panel">
+        <div class="table-head">
+          <div>
+            <p class="eyebrow">年度別得点一覧</p>
+            <h2>東海中学校 過去問の記録</h2>
+          </div>
+          <span class="tag">配点 400点満点</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>年度</th>
+                <th>合計</th>
+                <th>国語<br>100点</th>
+                <th>算数<br>100点</th>
+                <th>理科<br>100点</th>
+                <th>社会<br>100点</th>
+              </tr>
+            </thead>
+            <tbody id="scoreRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="review" class="hero">
+        <p class="eyebrow">復習ポイント</p>
+        <h2 id="reviewTitle">今週重点的に見直すところ</h2>
+        <div class="review">
+          <article>
+            <h3 id="mainAdviceSubject">国語</h3>
+            <p id="mainAdviceText">記述問題で、理由を最後まで書き切る練習をします。</p>
+            <ul id="mainAdviceList">
+              <li>説明文の要旨を線を引きながら読む</li>
+              <li>物語文の心情変化を言葉で説明する</li>
+              <li>30字から60字の記述を毎日1問解く</li>
+            </ul>
+          </article>
+          <article>
+            <h3>全体の作戦</h3>
+            <p id="overallAdviceText">合格目安との差を見ながら、低い科目から順番に復習します。</p>
+            <ul id="overallAdviceList">
+              <li>一番低い科目を先に20分復習する</li>
+              <li>間違えた問題だけをもう一度解く</li>
+              <li>次回は時間配分も記録する</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="plan" class="hero">
+        <p class="eyebrow">次にやること</p>
+        <h2>おすすめの進め方</h2>
+        <p id="nextPlanText">2024年度を4科目通して解き、合計点と合格最低点との差を確認します。そのあと国語の記述と社会の地理を優先して復習します。</p>
+        <ol id="nextPlanList" class="advice-list">
+          <li>一番低い科目の間違い直しをする</li>
+          <li>同じ単元の基本問題を解き直す</li>
+          <li>次の過去問で同じミスが減ったか確認する</li>
+        </ol>
+      </section>
+
+      <section id="parent" class="hero">
+        <p class="eyebrow">保護者向け進捗</p>
+        <h2>最近の学習状況</h2>
+        <p id="parentPeriod">記録済みの過去問から、得点の変化と次の課題をまとめています。</p>
+
+        <div class="parent-summary">
+          <article>
+            <span class="eyebrow">合計点の変化</span>
+            <strong id="parentTotalChange">-</strong>
+            <small id="parentTotalDetail">比較できる記録を確認中</small>
+          </article>
+          <article>
+            <span class="eyebrow">伸びた科目</span>
+            <strong id="parentImprovedSubject">-</strong>
+            <small id="parentImprovedDetail">年度別の変化を表示します</small>
+          </article>
+          <article>
+            <span class="eyebrow">注意したい科目</span>
+            <strong id="parentConcernSubject">-</strong>
+            <small id="parentConcernDetail">最新の得点から判定します</small>
+          </article>
+        </div>
+
+        <div id="parentTrendList" class="trend-list" aria-label="最新年度の科目別得点"></div>
+
+        <div class="parent-note">
+          <h3>家庭で確認すること</h3>
+          <p id="parentMessage">点数だけでなく、間違えた理由を一緒に確認します。</p>
+          <ul id="parentCheckList">
+            <li>間違えた問題を自分の言葉で説明できるか</li>
+            <li>次に解き直す日を決めたか</li>
+            <li>睡眠と学習時間が安定しているか</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="data" class="hero">
+        <p class="eyebrow">データ管理</p>
+        <h2>記録の書き出しとバックアップ</h2>
+        <p>入力した点数はこのブラウザに保存されています。定期的にバックアップファイルを保存してください。</p>
+
+        <div class="data-tools">
+          <article class="data-tool">
+            <h3>CSVで書き出す</h3>
+            <p>年度別の点数を、Excelや表計算ソフトで開ける形式にします。</p>
+            <button id="exportCsvButton" class="primary-button" type="button">CSVを保存</button>
+          </article>
+          <article class="data-tool">
+            <h3>バックアップ</h3>
+            <p>すべての記録を保存し、別のブラウザでも元に戻せるファイルを作ります。</p>
+            <button id="exportBackupButton" class="button" type="button">バックアップを保存</button>
+          </article>
+          <article class="data-tool">
+            <h3>バックアップを戻す</h3>
+            <p>以前保存したバックアップファイルを選び、記録を復元します。</p>
+            <label class="button file-button">
+              ファイルを選ぶ
+              <input id="importBackupInput" type="file" accept="application/json,.json" />
+            </label>
+          </article>
+        </div>
+
+        <div class="parent-note">
+          <h3>保存データの初期化</h3>
+          <p>入力した記録を削除し、最初のサンプル状態へ戻します。この操作の前に確認画面が表示されます。</p>
+          <button id="resetDataButton" class="danger-button" type="button">サンプル状態に戻す</button>
+        </div>
+        <span id="dataToolStatus" class="tool-status" role="status"></span>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    この画面は中学受験向け最小版のサンプルです。実際の過去問・合格最低点は学校発表の情報に合わせて調整してください。
+  </footer>
+
+  <dialog id="resultDialog" aria-labelledby="resultDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <p id="resultDialogEyebrow" class="eyebrow">過去問の結果</p>
+        <h2 id="resultDialogTitle">科目別の振り返り</h2>
+      </div>
+      <button id="closeResultDialog" class="icon-button" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="detail-grid">
+        <div>
+          <span>得点</span>
+          <strong id="detailScore">- / 100</strong>
+        </div>
+        <div>
+          <span>目安70点との差</span>
+          <strong id="detailAverageGap">-</strong>
+        </div>
+        <div>
+          <span>評価</span>
+          <strong id="detailRating">-</strong>
+        </div>
+      </div>
+      <h3>今回の振り返り</h3>
+      <p id="detailSummary"></p>
+      <h3>次に取り組むこと</h3>
+      <ul id="detailAdviceList"></ul>
+    </div>
+    <div class="dialog-actions">
+      <button id="dialogReviewButton" class="button" type="button">復習ポイントを見る</button>
+      <button id="dialogRetryButton" class="primary-button" type="button">もう一度解く</button>
+    </div>
+  </dialog>
+
+  <script>
+    const storageKey = "tokai-middle-exam-scores";
+    const fields = {
+      year: document.getElementById("examYear"),
+      passing: document.getElementById("passingScore"),
+      japanese: document.getElementById("japaneseScore"),
+      math: document.getElementById("mathScore"),
+      science: document.getElementById("scienceScore"),
+      social: document.getElementById("socialScore")
+    };
+
+    const output = {
+      inputTotal: document.getElementById("inputTotal"),
+      inputGap: document.getElementById("inputGap"),
+      inputMemo: document.getElementById("inputMemo"),
+      summaryTotal: document.getElementById("summaryTotal"),
+      summaryFocus: document.getElementById("summaryFocus"),
+      summaryFocusNote: document.getElementById("summaryFocusNote"),
+      scoreRows: document.getElementById("scoreRows"),
+      reviewTitle: document.getElementById("reviewTitle"),
+      mainAdviceSubject: document.getElementById("mainAdviceSubject"),
+      mainAdviceText: document.getElementById("mainAdviceText"),
+      mainAdviceList: document.getElementById("mainAdviceList"),
+      overallAdviceText: document.getElementById("overallAdviceText"),
+      overallAdviceList: document.getElementById("overallAdviceList"),
+      nextPlanText: document.getElementById("nextPlanText"),
+      nextPlanList: document.getElementById("nextPlanList"),
+      parentPeriod: document.getElementById("parentPeriod"),
+      parentTotalChange: document.getElementById("parentTotalChange"),
+      parentTotalDetail: document.getElementById("parentTotalDetail"),
+      parentImprovedSubject: document.getElementById("parentImprovedSubject"),
+      parentImprovedDetail: document.getElementById("parentImprovedDetail"),
+      parentConcernSubject: document.getElementById("parentConcernSubject"),
+      parentConcernDetail: document.getElementById("parentConcernDetail"),
+      parentTrendList: document.getElementById("parentTrendList"),
+      parentMessage: document.getElementById("parentMessage"),
+      parentCheckList: document.getElementById("parentCheckList"),
+      resultDialog: document.getElementById("resultDialog"),
+      resultDialogEyebrow: document.getElementById("resultDialogEyebrow"),
+      resultDialogTitle: document.getElementById("resultDialogTitle"),
+      detailScore: document.getElementById("detailScore"),
+      detailAverageGap: document.getElementById("detailAverageGap"),
+      detailRating: document.getElementById("detailRating"),
+      detailSummary: document.getElementById("detailSummary"),
+      detailAdviceList: document.getElementById("detailAdviceList"),
+      dataToolStatus: document.getElementById("dataToolStatus"),
+      saveMessage: document.getElementById("saveMessage")
+    };
+
+    let selectedResult = null;
+
+    const initialRecords = {
+      2026: {
+        year: "2026",
+        passing: 260,
+        scores: { japanese: 66, math: 78, science: 70, social: 64 }
+      },
+      2025: {
+        year: "2025",
+        passing: 260,
+        scores: { japanese: 62, math: 69, science: 61, social: 59 }
+      },
+      2024: null,
+      2023: null
+    };
+
+    let records = structuredClone(initialRecords);
+
+    const subjectAdvice = {
+      japanese: {
+        label: "国語",
+        note: "記述問題を優先",
+        text: "記述問題で、理由を最後まで書き切る練習をします。",
+        points: [
+          "説明文の要旨を線を引きながら読む",
+          "物語文の心情変化を言葉で説明する",
+          "30字から60字の記述を毎日1問解く"
+        ]
+      },
+      math: {
+        label: "算数",
+        note: "速さ・図形を優先",
+        text: "解き方は分かっていても、時間がかかる問題を短く解く練習をします。",
+        points: [
+          "速さと比の基本パターンを解き直す",
+          "図形問題は補助線を書いて考える",
+          "計算ミスをした問題だけを集めて見直す"
+        ]
+      },
+      science: {
+        label: "理科",
+        note: "水溶液・電流を優先",
+        text: "知識問題と計算問題を分けて、間違えた単元から復習します。",
+        points: [
+          "水溶液の性質を表にまとめる",
+          "電流と回路の図を自分で書き直す",
+          "天体や季節の動きを声に出して説明する"
+        ]
+      },
+      social: {
+        label: "社会",
+        note: "地理・歴史を優先",
+        text: "覚えたつもりの知識を、地図や年表とつなげて確認します。",
+        points: [
+          "地理は地図帳で場所を確認する",
+          "歴史は年表に出来事を並べる",
+          "公民は言葉の意味を短く説明できるようにする"
+        ]
+      }
+    };
+
+    function setList(list, items) {
+      list.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+    }
+
+    function buildAdvice(data) {
+      const entries = Object.entries(data.scores);
+      const [focusKey, focusScore] = entries.reduce((lowest, current) => {
+        return current[1] < lowest[1] ? current : lowest;
+      });
+      const advice = subjectAdvice[focusKey];
+      const isOverTarget = data.gap >= 0;
+      const yearLabel = data.year ? `${data.year}年度` : "今回の過去問";
+      const overallItems = isOverTarget
+        ? [
+            "合格目安は超えているので、失点した問題だけを直す",
+            "本番を意識して、時間配分を記録する",
+            "得意科目は維持し、低い科目を少しずつ底上げする"
+          ]
+        : [
+            `${advice.label}を最初に20分復習する`,
+            "間違えた問題を解説を見ずにもう一度解く",
+            "同じ単元の基本問題で取りこぼしを減らす"
+          ];
+
+      return {
+        focusKey,
+        focusScore,
+        advice,
+        overallText: isOverTarget
+          ? "合格目安を超えています。次はミス直しと時間配分を整えます。"
+          : `合格目安まであと${Math.abs(data.gap)}点です。一番低い${advice.label}から復習します。`,
+        overallItems,
+        planText: isOverTarget
+          ? `${yearLabel}は合格目安を超えています。次は${advice.label}の失点問題を直して、別年度の過去問に進みます。`
+          : `${yearLabel}は合格目安まであと${Math.abs(data.gap)}点です。まず${advice.label}を復習し、同じ単元の問題を解き直します。`,
+        planItems: [
+          `${advice.label}の間違えた問題を解き直す`,
+          advice.points[0],
+          "次の過去問で同じミスが減ったか確認する"
+        ]
+      };
+    }
+
+    function scoreFrom(input) {
+      const value = Number(input.value);
+      if (Number.isNaN(value)) return 0;
+      return Math.min(100, Math.max(0, value));
+    }
+
+    function hasAnyScoreInput() {
+      return [fields.japanese, fields.math, fields.science, fields.social].some((input) => input.value !== "");
+    }
+
+    function calculateScores() {
+      const passing = Math.min(400, Math.max(0, Number(fields.passing.value) || 0));
+      const scores = {
+        japanese: scoreFrom(fields.japanese),
+        math: scoreFrom(fields.math),
+        science: scoreFrom(fields.science),
+        social: scoreFrom(fields.social)
+      };
+      const total = scores.japanese + scores.math + scores.science + scores.social;
+      const gap = total - passing;
+      const gapText = `${gap >= 0 ? "+" : ""}${gap}点`;
+      const memo = gap >= 0 ? "目安を超えています" : "あと少しです";
+
+      output.inputTotal.textContent = `${total} / 400`;
+      output.inputGap.textContent = gapText;
+      output.inputGap.className = gap >= 0 ? "positive" : "attention";
+      output.inputMemo.textContent = memo;
+
+      return { passing, scores, total, gap, gapText, memo, year: fields.year.value };
+    }
+
+    function summarizeRecord(record) {
+      const total = record.scores.japanese + record.scores.math + record.scores.science + record.scores.social;
+      const gap = total - record.passing;
+      return {
+        ...record,
+        total,
+        gap,
+        gapText: `${gap >= 0 ? "+" : ""}${gap}点`
+      };
+    }
+
+    function actionButtons(year, subject) {
+      return `
+        <div class="actions">
+          <button type="button" data-action="result" data-year="${year}" data-subject="${subject}">結果を見る</button>
+          <button type="button" data-action="review" data-year="${year}" data-subject="${subject}">復習ポイント</button>
+          <button type="button" data-action="retry" data-year="${year}" data-subject="${subject}">もう一度解く</button>
+        </div>
+      `;
+    }
+
+    function renderScoreRows(activeYear) {
+      output.scoreRows.innerHTML = Object.keys(records).sort((a, b) => b - a).map((year) => {
+        const record = records[year];
+        const activeTag = year === activeYear ? '<span class="tag">入力中</span>' : "";
+
+        if (!record) {
+          return `
+            <tr>
+              <td><strong>${year}</strong>${activeTag}</td>
+              <td><span class="score">未実施</span><span class="tag">次に解く候補</span></td>
+              <td>演習予定</td>
+              <td>演習予定</td>
+              <td>演習予定</td>
+              <td>演習予定</td>
+            </tr>
+          `;
+        }
+
+        const summary = summarizeRecord(record);
+        return `
+          <tr>
+            <td><strong>${year}</strong>${activeTag}</td>
+            <td>
+              <span class="score">${summary.total} / 400</span>
+              <span class="tag">合格目安 ${summary.gapText}</span>
+            </td>
+            <td><span class="score">${record.scores.japanese}</span>${subjectAdvice.japanese.note}${actionButtons(year, "japanese")}</td>
+            <td><span class="score">${record.scores.math}</span>${subjectAdvice.math.note}${actionButtons(year, "math")}</td>
+            <td><span class="score">${record.scores.science}</span>${subjectAdvice.science.note}${actionButtons(year, "science")}</td>
+            <td><span class="score">${record.scores.social}</span>${subjectAdvice.social.note}${actionButtons(year, "social")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderParentSummary() {
+      const completed = Object.values(records)
+        .filter(Boolean)
+        .map(summarizeRecord)
+        .sort((a, b) => Number(b.year) - Number(a.year));
+
+      if (!completed.length) {
+        output.parentPeriod.textContent = "点数を記録すると、ここに学習状況が表示されます。";
+        output.parentTotalChange.textContent = "-";
+        output.parentImprovedSubject.textContent = "-";
+        output.parentConcernSubject.textContent = "-";
+        output.parentTrendList.innerHTML = "";
+        return;
+      }
+
+      const latest = completed[0];
+      const previous = completed[1];
+      const latestScores = Object.entries(latest.scores);
+      const [concernKey, concernScore] = latestScores.reduce((lowest, current) => {
+        return current[1] < lowest[1] ? current : lowest;
+      });
+      const concern = subjectAdvice[concernKey];
+
+      output.parentPeriod.textContent = previous
+        ? `${latest.year}年度と${previous.year}年度の記録を比較しています。`
+        : `${latest.year}年度の記録をまとめています。`;
+      output.parentConcernSubject.textContent = concern.label;
+      output.parentConcernDetail.textContent = `${concernScore}点 / ${concern.note}`;
+
+      if (previous) {
+        const totalChange = latest.total - previous.total;
+        const changes = latestScores.map(([key, score]) => ({
+          key,
+          change: score - previous.scores[key]
+        })).sort((a, b) => b.change - a.change);
+        const improved = changes[0];
+
+        output.parentTotalChange.textContent = `${totalChange >= 0 ? "+" : ""}${totalChange}点`;
+        output.parentTotalChange.className = totalChange >= 0 ? "positive" : "attention";
+        output.parentTotalDetail.textContent = `${previous.total}点から${latest.total}点へ`;
+        output.parentImprovedSubject.textContent = subjectAdvice[improved.key].label;
+        output.parentImprovedDetail.textContent = `${improved.change >= 0 ? "+" : ""}${improved.change}点`;
+      } else {
+        output.parentTotalChange.textContent = `${latest.total}点`;
+        output.parentTotalChange.className = "";
+        output.parentTotalDetail.textContent = "比較にはもう1年度分の記録が必要です";
+        output.parentImprovedSubject.textContent = "比較待ち";
+        output.parentImprovedDetail.textContent = "次の記録後に表示します";
+      }
+
+      output.parentTrendList.innerHTML = latestScores.map(([key, score]) => `
+        <div class="trend-row">
+          <strong>${subjectAdvice[key].label}</strong>
+          <div class="trend-track" aria-hidden="true">
+            <span class="trend-fill" style="width: ${score}%"></span>
+          </div>
+          <span>${score} / 100</span>
+        </div>
+      `).join("");
+
+      output.parentMessage.textContent = latest.gap >= 0
+        ? `合格目安を${latest.gap}点上回っています。${concern.label}の失点理由を確認し、安定して取れる問題を増やします。`
+        : `合格目安まであと${Math.abs(latest.gap)}点です。まず${concern.label}の基本問題を優先します。`;
+      setList(output.parentCheckList, [
+        `${concern.label}の間違いを、知識不足・読み違い・時間不足に分ける`,
+        "間違えた問題を解き直す日を決める",
+        "点数だけでなく、できるようになったことも本人に確認する"
+      ]);
+    }
+
+    function resultRating(score) {
+      if (score >= 80) return "よくできています";
+      if (score >= 65) return "合格圏を目指せます";
+      if (score >= 50) return "復習で伸ばせます";
+      return "基礎から確認";
+    }
+
+    function resultSummary(subject, score) {
+      if (score >= 80) {
+        return `${subject.label}は安定しています。間違えた問題だけを確認し、次は時間を意識して取り組みます。`;
+      }
+      if (score >= 65) {
+        return `${subject.label}はあと一歩です。取りこぼした問題を分類すると、次の得点につながります。`;
+      }
+      if (score >= 50) {
+        return `${subject.label}は復習の効果が出やすい状態です。間違えた単元を一つずつ解き直します。`;
+      }
+      return `${subject.label}は基本問題から確認します。難しい問題より、まず確実に取れる問題を増やします。`;
+    }
+
+    function openResultDialog(year, subjectKey) {
+      const record = records[year];
+      const subject = subjectAdvice[subjectKey];
+      if (!record || !subject) return;
+
+      const score = record.scores[subjectKey];
+      const average = 70;
+      const averageGap = score - average;
+      selectedResult = { year, subjectKey };
+
+      output.resultDialogEyebrow.textContent = `${year}年度 東海中学校`;
+      output.resultDialogTitle.textContent = `${subject.label}の結果`;
+      output.detailScore.textContent = `${score} / 100`;
+      output.detailAverageGap.textContent = `${averageGap >= 0 ? "+" : ""}${averageGap}点`;
+      output.detailAverageGap.className = averageGap >= 0 ? "positive" : "attention";
+      output.detailRating.textContent = resultRating(score);
+      output.detailSummary.textContent = resultSummary(subject, score);
+      setList(output.detailAdviceList, subject.points);
+      output.resultDialog.showModal();
+    }
+
+    function selectRecordForRetry(year) {
+      fields.year.value = year;
+      fillFieldsForYear(year);
+      applyScores(calculateScores());
+      output.resultDialog.close();
+      document.getElementById("entry").scrollIntoView({ behavior: "smooth", block: "center" });
+      fields.japanese.focus({ preventScroll: true });
+    }
+
+    output.scoreRows.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+
+      const { action, year, subject } = button.dataset;
+      if (action === "result") {
+        openResultDialog(year, subject);
+        return;
+      }
+      if (action === "review") {
+        const record = records[year];
+        if (record) {
+          const data = summarizeRecord(record);
+          applyScores({ ...data, memo: data.gap >= 0 ? "目安を超えています" : "あと少しです" });
+        }
+        document.getElementById("review").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (action === "retry") {
+        selectRecordForRetry(year);
+      }
+    });
+
+    document.getElementById("closeResultDialog").addEventListener("click", () => {
+      output.resultDialog.close();
+    });
+
+    output.resultDialog.addEventListener("click", (event) => {
+      if (event.target === output.resultDialog) output.resultDialog.close();
+    });
+
+    document.getElementById("dialogReviewButton").addEventListener("click", () => {
+      output.resultDialog.close();
+      document.getElementById("review").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("dialogRetryButton").addEventListener("click", () => {
+      if (selectedResult) selectRecordForRetry(selectedResult.year);
+    });
+
+    function applyScores(data) {
+      if (hasAnyScoreInput()) {
+        records[data.year] = {
+          year: data.year,
+          passing: data.passing,
+          scores: data.scores
+        };
+      }
+      const adviceData = buildAdvice(data);
+      output.summaryTotal.textContent = `${data.total} / 400`;
+      output.summaryFocus.textContent = adviceData.advice.label;
+      output.summaryFocusNote.textContent = adviceData.advice.note;
+      renderScoreRows(data.year);
+      output.reviewTitle.textContent = `今週は${adviceData.advice.label}を重点的に見直す`;
+      output.mainAdviceSubject.textContent = adviceData.advice.label;
+      output.mainAdviceText.textContent = adviceData.advice.text;
+      setList(output.mainAdviceList, adviceData.advice.points);
+      output.overallAdviceText.textContent = adviceData.overallText;
+      setList(output.overallAdviceList, adviceData.overallItems);
+      output.nextPlanText.textContent = adviceData.planText;
+      setList(output.nextPlanList, adviceData.planItems);
+      renderParentSummary();
+    }
+
+    function saveScores(data) {
+      records[data.year] = {
+        year: data.year,
+        passing: data.passing,
+        scores: data.scores
+      };
+      localStorage.setItem(storageKey, JSON.stringify({ records, activeYear: data.year }));
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCsv() {
+      const header = ["年度", "国語", "算数", "理科", "社会", "合計", "合格目安", "合格目安との差"];
+      const rows = Object.values(records)
+        .filter(Boolean)
+        .map(summarizeRecord)
+        .sort((a, b) => Number(b.year) - Number(a.year))
+        .map((record) => [
+          record.year,
+          record.scores.japanese,
+          record.scores.math,
+          record.scores.science,
+          record.scores.social,
+          record.total,
+          record.passing,
+          record.gap
+        ]);
+      const csv = [header, ...rows].map((row) => row.join(",")).join("\r\n");
+      downloadFile("tokai-middle-exam-scores.csv", `\uFEFF${csv}`, "text/csv;charset=utf-8");
+      output.dataToolStatus.className = "tool-status";
+      output.dataToolStatus.textContent = "CSVファイルを保存しました";
+    }
+
+    function exportBackup() {
+      const backup = {
+        app: "中学受験 過去問対策講座",
+        school: "東海中学校",
+        version: 1,
+        savedAt: new Date().toISOString(),
+        activeYear: fields.year.value,
+        records
+      };
+      downloadFile(
+        "tokai-middle-exam-backup.json",
+        JSON.stringify(backup, null, 2),
+        "application/json;charset=utf-8"
+      );
+      output.dataToolStatus.className = "tool-status";
+      output.dataToolStatus.textContent = "バックアップファイルを保存しました";
+    }
+
+    function isValidBackup(data) {
+      if (!data || data.version !== 1 || !data.records || typeof data.records !== "object") return false;
+      return Object.values(data.records).every((record) => {
+        if (record === null) return true;
+        if (!record.scores || typeof record.passing !== "number") return false;
+        return ["japanese", "math", "science", "social"].every((key) => {
+          const score = record.scores[key];
+          return typeof score === "number" && score >= 0 && score <= 100;
+        });
+      });
+    }
+
+    async function importBackup(file) {
+      try {
+        const data = JSON.parse(await file.text());
+        if (!isValidBackup(data)) throw new Error("invalid");
+        records = { ...structuredClone(initialRecords), ...data.records };
+        fields.year.value = records[data.activeYear] !== undefined ? data.activeYear : "2026";
+        fillFieldsForYear(fields.year.value);
+        localStorage.setItem(storageKey, JSON.stringify({ records, activeYear: fields.year.value }));
+        applyScores(calculateScores());
+        output.dataToolStatus.className = "tool-status";
+        output.dataToolStatus.textContent = "バックアップから記録を復元しました";
+      } catch {
+        output.dataToolStatus.textContent = "このファイルはバックアップとして読み込めません";
+        output.dataToolStatus.className = "tool-status attention";
+      }
+    }
+
+    function resetData() {
+      if (!window.confirm("入力した記録を削除し、サンプル状態に戻しますか？")) return;
+      records = structuredClone(initialRecords);
+      fields.year.value = "2026";
+      fillFieldsForYear("2026");
+      localStorage.removeItem(storageKey);
+      applyScores(calculateScores());
+      output.dataToolStatus.className = "tool-status";
+      output.dataToolStatus.textContent = "サンプル状態に戻しました";
+    }
+
+    function loadScores() {
+      const saved = localStorage.getItem(storageKey);
+      if (!saved) {
+        fillFieldsForYear(fields.year.value);
+        return;
+      }
+      try {
+        const data = JSON.parse(saved);
+        if (data.records) {
+          records = { ...records, ...data.records };
+          fields.year.value = data.activeYear || "2026";
+          fillFieldsForYear(fields.year.value);
+        } else {
+          fields.year.value = data.year || "2026";
+          records[fields.year.value] = {
+            year: fields.year.value,
+            passing: data.passing ?? 260,
+            scores: {
+              japanese: data.japanese ?? 66,
+              math: data.math ?? 78,
+              science: data.science ?? 70,
+              social: data.social ?? 64
+            }
+          };
+          fillFieldsForYear(fields.year.value);
+        }
+      } catch {
+        localStorage.removeItem(storageKey);
+        fillFieldsForYear(fields.year.value);
+      }
+    }
+
+    function fillFieldsForYear(year) {
+      const record = records[year];
+      fields.passing.value = record?.passing ?? 260;
+      fields.japanese.value = record?.scores?.japanese ?? "";
+      fields.math.value = record?.scores?.math ?? "";
+      fields.science.value = record?.scores?.science ?? "";
+      fields.social.value = record?.scores?.social ?? "";
+    }
+
+    document.getElementById("scoreForm").addEventListener("input", (event) => {
+      if (event.target === fields.year) return;
+      applyScores(calculateScores());
+      output.saveMessage.textContent = "";
+    });
+
+    fields.year.addEventListener("change", () => {
+      fillFieldsForYear(fields.year.value);
+      applyScores(calculateScores());
+      output.saveMessage.textContent = "";
+    });
+
+    document.getElementById("scoreForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = calculateScores();
+      applyScores(data);
+      saveScores(data);
+      output.saveMessage.textContent = "記録に反映しました";
+    });
+
+    document.getElementById("exportCsvButton").addEventListener("click", exportCsv);
+    document.getElementById("exportBackupButton").addEventListener("click", exportBackup);
+    document.getElementById("importBackupInput").addEventListener("change", (event) => {
+      const [file] = event.target.files;
+      if (file) importBackup(file);
+      event.target.value = "";
+    });
+    document.getElementById("resetDataButton").addEventListener("click", resetData);
+
+    loadScores();
+    applyScores(calculateScores());
+  </script>
+</body>
+</html>
